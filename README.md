@@ -13,7 +13,7 @@ and MCP wiring. It contains no server code and no secrets.
 Add the marketplace from this GitHub repo, then install the plugin:
 
 1. Open **Add plugin marketplace**.
-2. Source: `thekernelkiller/anansidata-agent-plugin` (or the full Git URL).
+2. Source: `AnansiDataAnalytics/anansidata-agent-plugin` (or the full Git URL).
 3. Git ref: `main`, Sparse paths: leave blank.
 4. **Add marketplace** → open the Plugins Directory → install **Anansi Data**.
 5. Sign in with your Anansi account when prompted.
@@ -21,13 +21,13 @@ Add the marketplace from this GitHub repo, then install the plugin:
 CLI equivalent for adding the marketplace (install the plugin from the Plugins Directory):
 
 ```bash
-codex plugin marketplace add thekernelkiller/anansidata-agent-plugin
+codex plugin marketplace add AnansiDataAnalytics/anansidata-agent-plugin
 ```
 
 ## Install — Claude Code
 
 ```
-/plugin marketplace add thekernelkiller/anansidata-agent-plugin
+/plugin marketplace add AnansiDataAnalytics/anansidata-agent-plugin
 /plugin install anansi-data@anansi
 ```
 
