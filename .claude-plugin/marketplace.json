@@ -9,7 +9,7 @@
     {
       "name": "anansi-data",
       "source": "./plugins/anansi-data",
-      "description": "Analyze and visualize harmonized macroeconomic data for 240+ countries.",
+      "description": "Research economic conditions, historical crises and financial markets using Anansi WED and GMD.",
       "category": "Finance"
     }
   ]

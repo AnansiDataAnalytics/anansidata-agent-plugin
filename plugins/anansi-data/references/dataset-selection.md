@@ -1,16 +1,9 @@
-# Choosing an Anansi dataset
+# Select a release and establish access
 
-Choose the dataset from the analytical use case rather than treating datasets as
-interchangeable.
+Honor a requested dataset or release. Pass dataset on every data call. A series code can occur in both catalogs with different observations, units, coverage and revision dates. Cite the dataset and release when supplied. Never splice releases silently.
 
-- Use **WED** for current macroeconomic conditions, forecasts, and monthly or
-  quarterly analysis where available.
-- Use **GMD** for long-run annual history, structural comparisons, and crisis or
-  regime analysis.
-- Keep the user's selected metric fixed when moving between datasets. Confirm that
-  definitions, units, frequency, country coverage, and time coverage remain
-  comparable.
-- If both datasets could answer the question, start with the one that best matches
-  the requested horizon. Do not query both merely to make the analysis broader.
-- If the requested series is unavailable, say what is missing and offer the closest
-  valid alternative rather than silently substituting a different concept.
+When access matters, inspect list_datasets. Search results can include trial_locked or requires_addon rows. A restricted, failed or windowed read says nothing about the underlying economy. Describe the available scope and keep partial results clearly labelled.
+
+- WED covers long annual histories as well as quarterly and monthly data. Look here for recent readings, financial markets and asset returns. Verify each frequency separately.
+- GMD is annual and includes banking, currency and sovereign debt crisis flags. Use it for GMD replication and event studies. Follow [GMD terms](licensing-and-reporting.md) for GMD use.
+- For historical work either may fit. Check the requested variable, price basis, observation dates and intended use before choosing. Both contain projections. Do not switch a user to another dataset just to fill a gap.

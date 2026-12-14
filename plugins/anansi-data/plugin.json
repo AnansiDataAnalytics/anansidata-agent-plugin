@@ -1,26 +1,38 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "anansi-data",
-  "version": "0.2.1",
-  "description": "Analytical workflows for Anansi's harmonized macroeconomic data.",
-  "author": { "name": "Anansi Data", "url": "https://www.anansidata.com" },
+  "version": "0.3.0",
+  "description": "Research economic conditions, historical crises and financial markets using Anansi WED and GMD.",
+  "author": {
+    "name": "Anansi Data",
+    "url": "https://www.anansidata.com"
+  },
   "homepage": "https://www.anansidata.com",
   "repository": "https://github.com/thekernelkiller/anansidata-agent-plugin",
   "license": "proprietary",
-  "keywords": ["economics", "macroeconomic", "macro", "data", "anansi"],
+  "keywords": [
+    "macroeconomics",
+    "economic history",
+    "financial markets",
+    "WED",
+    "GMD"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Anansi Data",
-        "shortDescription": "Analyze and visualize macroeconomic data for 240+ countries.",
-        "longDescription": "Analyze Anansi's WED and Global Macro Database with guided workflows for country briefs, peer benchmarks, trends, policy mix, vulnerabilities, long-run development, crises, and country screening. Skills guide compatible hosts to visualize analysis-ready Anansi results when useful.",
+        "shortDescription": "Explore global economic data",
+        "longDescription": "Compare economies, track inflation and growth, study historical recoveries and examine asset returns. Anansi connects dated observations to sources where available and distinguishes forecasts from reported data.",
         "developerName": "Anansi Data",
         "category": "Finance",
-        "capabilities": ["Read", "Write"],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
         "websiteURL": "https://www.anansidata.com",
         "defaultPrompt": [
-          "Assess Nigeria's current macro outlook.",
-          "Compare India's growth and inflation with peers.",
+          "How has inflation changed in Canada over the past three years?",
+          "Compare the latest common monthly inflation readings for Poland and South Africa.",
           "Analyze long-run crisis recoveries using GMD."
         ]
       }

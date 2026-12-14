@@ -1,22 +1,12 @@
 ---
 name: data-dictionary
-description: Interpret Anansi WED series codes, variable definitions, frequencies, and units, or explain what a returned series represents.
+description: Interpret WED or GMD series identifiers, units, economic definitions, measurement conventions and source coverage.
 ---
 
-# Anansi data dictionary
+# Series definitions
 
-Read [analysis and presentation practices](../../references/analysis-presentation.md)
-before presenting resolved series.
+Use get_series with an explicit dataset. Verify country, indicator_key, unit, frequency, release, unit_metadata and description. For WED consult [code and unit conventions](references/wed-series-codes.md). A shared identifier across releases does not guarantee identical observations.
 
-Use when the user asks what a WED code, variable, or unit means, or whenever a
-result would otherwise expose opaque series codes as its primary labels.
+Explain what one observation measures, what an increase means and the relevant scale or denominator. Flag missing definitions precisely. Never infer seasonal adjustment, PPP conversion, a price base or an inflation horizon from the variable name alone.
 
-Read [references/wed-series-codes.md](references/wed-series-codes.md) for the
-code grammar and important unit conventions. Use discovery or series metadata
-to confirm the live variable name and unit; do not decode unfamiliar variable
-segments by guesswork.
-
-Present `country — variable (frequency)` as the main label and show the series
-code only secondarily when it helps reproducibility. For a list of codes, group
-shared variable, frequency, and unit once instead of repeating them for every
-country.
+Use check_coverage for the catalog span and get_series_data for actual dates, forecast_basis and permitted selected_source labels. A contributor list cannot identify the selected source on a date. For GMD follow [the terms guidance](../../references/licensing-and-reporting.md).

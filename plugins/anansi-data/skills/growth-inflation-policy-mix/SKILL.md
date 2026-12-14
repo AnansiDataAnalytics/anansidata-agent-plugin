@@ -1,33 +1,13 @@
 ---
 name: growth-inflation-policy-mix
-description: Assess the interaction of growth, inflation, and monetary policy for a country or peer group.
+description: Examine growth momentum, disinflation, policy tightening or easing and real policy-rate proxies.
 ---
 
-# Growth, inflation, and policy mix
+# Growth, inflation and monetary policy
 
-Read [analysis and presentation practices](../../references/analysis-presentation.md)
-and [dataset selection](../../references/dataset-selection.md) before beginning.
+Apply [evidence checks](../../references/analysis-presentation.md).
 
-Use for overheating, stagflation, disinflation, soft-landing, and monetary-policy
-stance questions.
-
-Resolve indicators rather than guessing, preserve actual/forecast distinctions,
-and check coverage. Treat changes in inflation and interest rates as percentage
-points, and calculate output growth with Anansi rather than model arithmetic.
-
-## Workflow
-
-1. Prefer WED for the current cycle. Use GMD when the user asks about historical
-   inflation or interest-rate regimes.
-2. Retrieve real GDP growth, inflation, and the policy rate where available.
-   Add unemployment only when it sharpens the demand-side interpretation.
-3. Compare timing and direction; do not claim monetary-policy causality from
-   contemporaneous movements.
-4. Use percentage-point changes for inflation and interest rates. Use
-   `compute_series` for GDP growth rather than estimating it in prose.
-5. When a visual adds value, render the component trends with the host-native
-   visualization capability and interpret the configuration: accelerating or
-   decelerating growth, inflation direction, and policy response.
-
-Conclude with the regime classification, evidence supporting it, conflicting
-signals, forecast-versus-actual distinctions, and limitations.
+1. Start with real GDP levels. Use compute_series yoy for same-quarter annual growth or growth for sequential changes. Verify seasonal adjustment before interpreting quarterly momentum. Do not annualize implicitly.
+2. Distinguish a price index from a published inflation rate. Check the rate horizon. If it cannot be verified, derive year-on-year inflation from a consistent CPI index with yoy and label its own last date. Falling positive inflation still means rising prices.
+3. For a backward-looking real policy-rate proxy subtract matched year-on-year inflation from the nominal policy rate. Use spread with policy first when both inputs are published rates in compatible units and frequencies. Otherwise use reproducible arithmetic on aligned observations. State the common date, approximation and whether rates are period averages or end-period when known.
+4. Separate changes in the nominal rate from changes driven by inflation. This proxy cannot establish expected inflation, a neutral rate or a causal policy effect. Avoid forcing a cycle label when signal dates disagree.

@@ -1,7 +1,7 @@
 {
   "name": "anansi-data",
-  "version": "0.2.1+codex.20260930161557",
-  "description": "Analysis-first workflows for GMD and WED data using the Anansi Data MCP server.",
+  "version": "0.3.0",
+  "description": "Research economic conditions, historical crises and financial markets using Anansi WED and GMD.",
   "author": {
     "name": "Anansi Data",
     "url": "https://www.anansidata.com"
@@ -11,16 +11,17 @@
   "license": "proprietary",
   "keywords": [
     "macroeconomics",
-    "energy",
-    "data-analysis",
-    "native-visualization"
+    "economic history",
+    "financial markets",
+    "WED",
+    "GMD"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Anansi Data",
-    "shortDescription": "Analyze global macroeconomic and energy data",
-    "longDescription": "Analysis-first workflows for GMD and WED data, using host-native visualization when it materially improves the answer.",
+    "shortDescription": "Explore global economic data",
+    "longDescription": "Compare economies, track inflation and growth, study historical recoveries and examine asset returns. Anansi connects dated observations to sources where available and distinguishes forecasts from reported data.",
     "developerName": "Anansi Data",
     "category": "Finance",
     "capabilities": [
@@ -29,8 +30,8 @@
     ],
     "websiteURL": "https://www.anansidata.com",
     "defaultPrompt": [
-      "Assess Nigeria's current macro outlook.",
-      "Compare India's growth and inflation with peers.",
+      "How has inflation changed in Canada over the past three years?",
+      "Compare the latest common monthly inflation readings for Poland and South Africa.",
       "Analyze long-run crisis recoveries using GMD."
     ]
   }

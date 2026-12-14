@@ -1,31 +1,13 @@
 ---
 name: crisis-regime-analysis
-description: Study banking, currency, sovereign-debt, inflation, or policy regimes using long-run Anansi GMD data.
+description: Identify historical GMD crisis episodes, compare economic outcomes around them and measure recovery.
 ---
 
-# Crisis and regime analysis
+# Crisis episodes
 
-Read [analysis and presentation practices](../../references/analysis-presentation.md)
-and [dataset selection](../../references/dataset-selection.md) before beginning.
+Apply [evidence checks](../../references/analysis-presentation.md) with dataset=gmd.
 
-Use for historical crisis timelines, pre/post-crisis comparisons, repeated-crisis
-patterns, and macroeconomic regime analysis. Default to `dataset="gmd"`.
-
-GMD is an annual dataset, not an indicator. Resolve indicators rather than
-guessing, verify coverage, use comparable units, and keep event flags distinct
-from continuous outcome measures.
-
-## Workflow
-
-1. Discover the relevant GMD crisis indicator: banking, currency, or sovereign
-   debt. Treat its 0/1 value as an event flag, not a continuous magnitude.
-2. Define transparent pre-event, event, and post-event windows. If crises are
-   adjacent or repeated, avoid presenting overlapping windows as independent.
-3. Compare relevant real GDP, inflation, debt, exchange-rate, fiscal, or external
-   series before and after the event.
-4. Use deterministic calculations for changes. When a visual adds value, use
-   the host-native visualization capability for the event flag and selected outcomes.
-5. Do not infer that the flagged crisis caused every coincident macro movement.
-
-State the event dates, pre/post changes, recovery pattern, comparison baseline,
-and missing institutional context.
+1. Resolve each requested event flag independently. Inspect the actual first and last observed flag and internal gaps for each country and crisis type. A recorded zero means unflagged. Missing dates, including years after the final flag, are unclassified. Longer GDP coverage cannot extend an event series.
+2. Read the flag definition before distinguishing onset from duration. State how adjacent flags and simultaneous crises are grouped. A run after a gap may have an unknown onset.
+3. Define the event year, baseline and outcome before computing changes. For output recovery, compare real output with its last observed pre-event level. Give the first year that regains it and check intervening gaps. Report unrecovered episodes through the last observed year separately.
+4. Keep overlapping event windows visible. For averages give eligible episode counts by horizon and explain when the composition changes. Do not assign causality from timing alone.

@@ -1,8 +1,6 @@
 # Anansi Data — Agent Plugin
 
-Analytical workflows for Anansi's harmonized
-macroeconomic data — GDP, inflation, unemployment, government debt, interest
-rates, crises, and more — across 240+ countries.
+Use WED and GMD to compare countries, study inflation and growth, examine fiscal and external accounts, investigate historical crises and analyse financial markets. Both catalogs contain long annual histories. WED also provides quarterly and monthly series. Access and coverage vary by series.
 
 The plugin connects to the Anansi MCP server at `https://mcp.anansidata.com/mcp`
 and works in **Claude Code** and **Codex / ChatGPT**.
@@ -45,41 +43,13 @@ plugins/anansi-data/
 ├── mcp.json                         portable MCP server entry
 ├── .claude-plugin/plugin.json       Claude Code manifest
 ├── .mcp.json                        Claude Code MCP server entry
-├── references/                      shared analysis and dataset-selection guidance
-└── skills/                          nine goal-oriented data-analysis workflows
+├── .codex-plugin/plugin.json        Codex manifest
+├── references/                      evidence, dataset and licensing guidance
+└── skills/                          analytical workflows, dictionary and reporting
 ```
 
-The two manifest/MCP pairs are the native layouts for each host and point at the
-same hosted server. There is no bundled server, so both declare the remote
-`streamable-http` endpoint only.
+All host manifests use the same remote service. The service returns structured results. Hosts can visualize them when useful. Install one copy of the plugin per host to avoid competing skill versions.
 
-The MCP supplies structured, analysis-ready data and deterministic calculations;
-it does not ship custom chart UI. The skills guide ChatGPT and Codex to use
-Visualize when available, and Claude to use its native custom visuals, whenever
-a visual materially improves the answer.
+## Release verification
 
-## Included skills
-
-- Country macro brief
-- Country benchmark
-- Indicator trend analysis
-- Growth, inflation, and policy mix
-- Fiscal and external vulnerability
-- Long-run development
-- Crisis and regime analysis
-- Macro ranking and screening
-- Anansi data dictionary
-- Report an Anansi issue
-
-Shared guidance covers contextual GMD Research Use Terms and user-authorized
-issue reporting. Reports go to Anansi's backend and return a receipt id; no
-conversation transcript is submitted. GMD terms are linked at
-https://www.globalmacrodata.com/license.html and govern permitted use.
-Explicit restricted-use requests can be recorded as unverified usage concerns
-through the same reporting tool, disclosed in connection consent. Recording is
-silent in chat, including receipts and failures. Guidance optionally uses a host-native
-licensing card; no permission approval or additional access gate is introduced.
-
-## Links
-
-- Website: https://www.anansidata.com
+Run `python3 tests/check_package.py` with PyYAML installed. Publish the matching backend and MCP changes before distributing this package. Version 0.3.0 uses country filters, derived rankings and forecast-aware comparisons from that release.

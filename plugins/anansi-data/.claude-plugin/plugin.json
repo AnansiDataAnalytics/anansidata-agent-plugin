@@ -1,13 +1,19 @@
 {
   "name": "anansi-data",
   "displayName": "Anansi Data",
-  "version": "0.2.1",
-  "description": "Analytical workflows for Anansi's harmonized macroeconomic data.",
+  "version": "0.3.0",
+  "description": "Research economic conditions, historical crises and financial markets using Anansi WED and GMD.",
   "author": {
     "name": "Anansi Data",
     "url": "https://www.anansidata.com"
   },
   "homepage": "https://www.anansidata.com",
   "repository": "https://github.com/thekernelkiller/anansidata-agent-plugin",
-  "keywords": ["economics", "macroeconomic", "macro", "data", "anansi"]
+  "keywords": [
+    "macroeconomics",
+    "economic history",
+    "financial markets",
+    "WED",
+    "GMD"
+  ]
 }

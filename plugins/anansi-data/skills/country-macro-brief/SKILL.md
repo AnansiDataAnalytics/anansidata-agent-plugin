@@ -1,34 +1,15 @@
 ---
 name: country-macro-brief
-description: Build an evidence-led macroeconomic brief or outlook for one country using Anansi data.
+description: Assess one country's current economy, recent changes or outlook across several macroeconomic measures.
 ---
 
-# Country macro brief
+# Country brief
 
-Read [analysis and presentation practices](../../references/analysis-presentation.md)
-and [dataset selection](../../references/dataset-selection.md) before beginning.
+Apply [evidence checks](../../references/analysis-presentation.md).
 
-Use this for country snapshots, economic health checks, outlooks, and requests
-such as “what is happening in Nigeria's economy?”
+1. Use get_country_profile as a dated inventory. Group metrics by indicator_key. For each issue, select the frequency that answers the question and check its latest date. If the user asks about current inflation, inspect the monthly rate even when the profile includes annual inflation. Name both periods if the distinction matters.
+2. Verify the main conclusion with the underlying history. For output momentum derive growth from real GDP. Distinguish quarterly year-on-year growth from annual growth. A profile change compares adjacent observations at that frequency.
+3. Choose the evidence that explains what changed and what remains uncertain. Give conflicting signals their dates. Do not extrapolate a stale series to the date of a fresher one.
+4. For an outlook, retrieve the projection horizon separately with get_series_data. Separate what has been observed from what the release projects and identify which variables have no forecast.
 
-Use WED for current, forecast, or higher-frequency analysis; use annual GMD for
-long-run, structural, or crisis analysis. Resolve indicators rather than
-guessing. Keep units comparable, treat rate and ratio changes as percentage
-points, and label forecasts and coverage gaps.
-
-## Workflow
-
-1. Choose WED for a current brief or GMD for a long-run structural profile.
-2. Use `get_country_profile` to establish headline indicators. Fetch relevant
-   series when the profile needs trend or forecast context.
-3. Organize the interpretation around growth, prices, labour, fiscal, external,
-   and monetary conditions; omit dimensions without evidence.
-4. Distinguish latest actuals from the forecast tail and surface conflicting
-   signals rather than forcing a single narrative.
-5. When a visual adds value, use the host-native visualization capability for
-   the one or two trends that best explain the conclusion. Do not chart every
-   profile metric by default.
-
-Finish with the central assessment, 3–5 supporting findings, principal risks,
-and material data caveats. Do not issue investment advice or claim causal
-drivers that the data alone cannot establish.
+For a single number, answer it directly without a country review.

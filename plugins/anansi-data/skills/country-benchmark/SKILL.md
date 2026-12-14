@@ -1,32 +1,15 @@
 ---
 name: country-benchmark
-description: Compare countries or benchmark one economy against peers using comparable Anansi indicators.
+description: Compare a specified set of economies or benchmark one against peers on the same measure and period.
 ---
 
-# Country benchmark
+# Peer comparison
 
-Read [analysis and presentation practices](../../references/analysis-presentation.md)
-and [dataset selection](../../references/dataset-selection.md) before beginning.
+Apply [evidence checks](../../references/analysis-presentation.md).
 
-Use for peer comparisons, convergence questions, relative performance, and
-requests to compare a small set of economies.
+- State the peer selection and what constitutes a meaningful gap. Keep country-specific currency levels out of cross-country level comparisons.
+- Inspect compare_countries with available alignment. Check missing_countries, restricted_series and each coverage interval. For a same-date gap use common alignment and verify every requested country is present. If there is no common date, explain the gap.
+- For growth from a shared starting point use compute_series with rebase. Report base_date and check it against the requested start. Show earlier history separately. An index compares cumulative changes and loses information about initial income levels.
+- For growth of a level derive the same operation and horizon for each peer. For rates and GDP shares take percentage-point gaps. For projections check forecast_by_country even on common dates.
 
-Use WED for current, forecast, or higher-frequency comparisons; use annual GMD
-for long-run or structural comparisons. Resolve indicators rather than
-guessing, preserve forecast labels, and check coverage before comparing.
-
-## Workflow
-
-1. Clarify the benchmark concept if “performance” is ambiguous; do not choose a
-   single indicator as a complete definition of performance.
-2. Select comparable units and frequencies. Use growth, GDP ratios, per-capita
-   measures, or rebasing when absolute levels are not comparable.
-3. Use `compare_countries` with `alignment="available"` to inspect coverage.
-   Switch to `common` only when an identical window is analytically necessary.
-4. Use `compute_series` for growth, CAGR, spreads, rebasing, or correlation.
-5. When a visual adds value, use the host-native visualization capability for
-   the aligned comparison or computed result.
-
-Explain leaders and laggards, whether gaps are widening or narrowing, important
-turning points, and coverage asymmetries. Never interpret a shorter series as
-economic underperformance.
+Report the size and direction of the gap and whether it persisted or changed. Distinguish a peer median from a weighted aggregate.
